@@ -1,178 +1,64 @@
 # Rust CRUD Clients Console
 
-Aplicação de linha de comando (CLI) desenvolvida em Rust para gerenciamento de clientes, implementando operações de CRUD (Create, Read, Update e Delete) diretamente no terminal.
+Command-line customer manager in Rust: an interactive terminal menu to create, list, edit and delete customers, with input validation.
 
-O sistema permite cadastrar, listar, alterar e excluir clientes através de um menu interativo executado no terminal. O projeto foi desenvolvido com foco no aprendizado da linguagem Rust, utilizando conceitos como módulos, structs, vetores, funções e tratamento de entrada do usuário.
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
+![CLI](https://img.shields.io/badge/CLI-4D4D4D?style=flat-square&logo=gnubash&logoColor=white)
 
-## Funcionalidades
+**Live demo:** [pancosta.noprumo.workers.dev/clientes-console](https://pancosta.noprumo.workers.dev/clientes-console/) (the original binary running in a browser terminal)
 
-- Cadastro de clientes
-- Listagem de clientes cadastrados
-- Alteração de clientes por ID
-- Exclusão de clientes por ID com confirmação
-- Validação de entrada para evitar encerramentos inesperados
-- Interface simples em modo texto
+## Features
 
-## Estrutura do Projeto
+- Create customers (ID, name, CPF and address).
+- List all customers.
+- Edit a customer by ID.
+- Delete a customer by ID, with confirmation.
+- Input validation so invalid menu options or IDs don't crash the program.
+
+Data lives in memory only: closing the program clears the customers.
+
+## Tech stack
+
+Rust (edition 2024), Cargo and the [`clearscreen`](https://crates.io/crates/clearscreen) crate.
+
+## Project structure
 
 ```
-src
+src/
 ├── main.rs
-├── models
-│   ├── cliente.rs
-│   └── mod.rs
-└── tela
-    ├── ler.rs
-    ├── menu.rs
-    ├── operacoes_basicas.rs
-    ├── servico_cliente.rs
-    └── mod.rs
+├── models/
+│   └── cliente.rs              # Cliente struct
+└── tela/                       # terminal "screens"
+    ├── menu.rs                 # main loop and options
+    ├── servico_cliente.rs      # create / list / edit / delete
+    ├── ler.rs                  # input reading and parsing
+    └── operacoes_basicas.rs    # clear screen, pauses, separators
 ```
 
-## Tecnologias utilizadas
+## Getting started
 
-- Rust
-- Cargo
-- Crate `clearscreen`
-
-## Pré-requisitos
-
-Antes de executar o projeto é necessário possuir o Rust instalado.
-
-### Linux / macOS
-
-Execute:
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
-
-Após a instalação:
-
-```bash
-source "$HOME/.cargo/env"
-```
-
-Verifique se tudo ocorreu corretamente:
-
-```bash
-rustc --version
-cargo --version
-```
-
-### Windows
-
-Baixe o instalador em:
-
-https://www.rust-lang.org/tools/install
-
-Após instalar, abra um novo terminal e execute:
-
-```bash
-rustc --version
-cargo --version
-```
-
-## Clonando o projeto
+Requirements: [Rust](https://www.rust-lang.org/tools/install).
 
 ```bash
 git clone https://github.com/Pancosta/rust-crud-clients-console.git
-```
-
-Entre na pasta:
-
-```bash
 cd rust-crud-clients-console
+cargo run            # or: cargo run --release
 ```
 
-## Instalando as dependências
-
-O Cargo fará isso automaticamente na primeira execução.
-
-Caso queira baixar antes:
-
-```bash
-cargo fetch
 ```
-
-## Executando
-
-Modo normal:
-
-```bash
-cargo run
-```
-
-Compilando em modo Release:
-
-```bash
-cargo run --release
-```
-
-Ou somente compilando:
-
-```bash
-cargo build
-```
-
-## Menu
-
-Ao iniciar a aplicação será exibido um menu semelhante a este:
-
-```
-=========== Menu ===========
+============ Menu ===========
 
 1 - Cadastrar cliente
-2 - Alterar cliente
-3 - Excluir cliente
-4 - Listar clientes
-0 - Sair
+2 - Listar clientes
+3 - Editar cliente
+4 - Excluir cliente
+0 - Sair do programa
 ```
 
-## Dados armazenados
+## What it practices
 
-Cada cliente possui:
+Modules, structs, `Vec`, ownership and borrowing, mutable references, input handling, control flow and loops.
 
-- ID
-- Nome
-- CPF
-- Endereço
+## Status
 
-Atualmente todas as informações permanecem apenas em memória.
-
-Ao fechar o programa todos os dados cadastrados são perdidos.
-
-## Dependências
-
-```toml
-[dependencies]
-clearscreen = "2.0.1"
-```
-
-## Objetivo
-
-Este projeto foi desenvolvido para praticar conceitos fundamentais da linguagem Rust, como:
-
-- Organização em módulos
-- Structs
-- Vetores (`Vec`)
-- Ownership
-- Borrowing
-- Referências mutáveis
-- Tratamento de entrada do usuário
-- Estruturas de decisão
-- Laços de repetição
-
-## Melhorias futuras
-
-- Persistência em arquivos
-- Busca por nome
-- Validação de CPF
-- Edição individual de campos
-- Interface gráfica
-- Banco de dados
-- Testes automatizados
-
-## Licença
-
-Este projeto é distribuído apenas para fins de estudo.
+Finished study project. Possible next steps: persistence (file or database), search by name, CPF validation and automated tests.
